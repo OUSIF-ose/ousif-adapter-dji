@@ -1,51 +1,35 @@
-# ousif-adapter-dji
+# OUSIF DJI Cloud API Adapter
 
-> OUSIF DJI 无人机适配器（P0，待共建）。
+> 大疆 Cloud API 的只读报文映射与任务报文预览。当前版本不连接真实 Broker，不声明任何机型兼容或控制认证。
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+## 已实现
 
-## 关于 OUSIF
+- 识别 `sys/product/{sn}/status` 的 `update_topo` 拓扑消息。
+- 将 `thing/product/{sn}/osd` 样例映射为 OUSIF 遥测、位置与电量。
+- 识别事件 Topic，以及 `services_reply` 的服务受理结果。
+- 明确区分厂商 `result=0` 与物理执行完成。
+- 生成 `flighttask_prepare` 的**非实机映射预览**；缺少 KMZ、机型／固件和安全审核时标记 `live_valid=false`。
+- 未登记 Topic／方法标记为不支持，不自动透传为 OUSIF 能力。
 
-OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
+## 文件
 
-- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/ousif
-- 运行参考站点：https://152.136.39.242/ousif/
-- 交流与调研演示：http://43.136.64.97/
+- `src/index.js`：适配器 SPI、解析与映射预览。
+- `mappings/dji-cloud.readonly.json`：版本化映射及证据等级。
+- `fixtures/`：公开结构编写的模拟样例。
+- `test/adapter.test.js`：OSD、受理回包、未知 Topic 和非实机预览测试。
 
-## 本仓库定位
+```bash
+npm test
+```
 
-| 项目 | 内容 |
-|---|---|
-| 层级 | 设备适配器（无人机） |
-| 责任 SIG | Adapter SIG |
-| 许可 | Apache-2.0 |
-| 站点状态 | 待共建（planned / 待联调） |
+当前 4 项测试通过。接入核心后还会执行跨仓库一致性用例。
 
-## 与站点适配器目录的对应
+## 官方资料与实机门槛
 
-站点 `https://152.136.39.242/ousif/#adapters` 中 `dji-cloud` 条目的口径是：
+- [DJI Cloud API Topic Definition](https://developer.dji.com/doc/cloud-api-tutorial/en/api-reference/dock-to-cloud/mqtt/topic-definition.html)
+- [DJI Dock 2 航线管理](https://developer.dji.com/doc/cloud-api-tutorial/cn/api-reference/dock-to-cloud/mqtt/dock/dock2/wayline.html)
+- [DJI DRC 与实时控制](https://developer.dji.com/doc/cloud-api-tutorial/en/feature-set/dock-feature-set/drc.html)
 
-- 协议：MQTT / Cloud API；版本：待联调；状态：待共建
-- 需先取得厂商接口授权、明确设备型号与固件版本，再实现并验证
-- 当前**不声明任何设备型号兼容性**，也不提供运动控制实现
+真实接入必须补充设备型号、机场、固件、Cloud API 版本、Broker／TLS、控制权限、完整任务参数、异常恢复和实机报告。DRC、FTS、起飞、返航等高风险能力不在当前版本开放。
 
-## 共建路径
-
-1. 提交共建任务，说明接口版本、可提供的资料与测试设备。
-2. 按统一消息契约实现遥测映射、指令下发与两阶段回执（`ACCEPTED` → `SUCCEEDED`/`FAILED`）。
-3. 完成本地联锁、租约代次与过期校验后，登记受控联调证据。
-4. 通过 `ousif-conformance-suite` 用例后发布版本。
-
-过渡期可先用通用通道接入：`ousif-http`、`ousif-ws`、`mqtt5`（站点目录均标记「可运行」），工具包见 https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip 。
-
-## 协议口径（V1.0 草案）
-
-物模型三要素（属性/事件/服务）、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码（2+4+12）。详见 `ousif-protocol-spec`。
-
-## 参与共建
-
-CLA/DCO 双轨；代码变更需单测、静态分析与安全扫描。GitHub/Gitee 通过 `.github/workflows/mirror-to-gitee.yml` 对齐。
-
-## 许可
-
-Apache-2.0，见 [LICENSE](LICENSE)。
+许可：Apache-2.0。GitHub：[OUSIF-ose](https://github.com/OUSIF-ose)；Gitee：[ousif](https://gitee.com/ousif)。
