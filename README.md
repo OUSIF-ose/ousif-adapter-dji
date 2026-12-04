@@ -36,7 +36,7 @@ OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备�
 3. 完成本地联锁、租约代次与过期校验后，登记受控联调证据。
 4. 通过 `ousif-conformance-suite` 用例后发布版本。
 
-过渡期可先用通用通道接入：`ousif-http`、`ousif-ws`、`mqtt5`（站点目录均标记「可运行」），工具包见 https://152.136.39.242/ousif/ousif-adapter-kit.zip 。
+过渡期可先用通用通道接入：`ousif-http`、`ousif-ws`、`mqtt5`（站点目录均标记「可运行」），工具包见 https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip 。
 
 ## 协议口径（V1.0 草案）
 
