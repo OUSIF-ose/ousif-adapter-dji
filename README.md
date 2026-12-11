@@ -1,5 +1,7 @@
 # OUSIF DJI Cloud API Adapter
 
+> **已迁移**：本仓库已连同完整提交历史并入 [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) 的 [`adapters/dji-cloud`](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/adapters/dji-cloud) 目录，后续开发、Issue 和 PR 都在那里进行。本仓库不再更新，以下内容仅供追溯。
+
 > 大疆 Cloud API 的只读报文映射与任务报文预览。当前版本不连接真实 Broker，不声明任何机型兼容或控制认证。
 
 ## 已实现
@@ -36,6 +38,8 @@ npm test
 
 <!-- OUSIF-ENGLISH-SECTION -->
 ## English
+
+> **Moved:** this repository has been merged, with its full commit history, into [`adapters/dji-cloud`](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/adapters/dji-cloud) of [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core). Development, issues and pull requests continue there. This repository is no longer updated; the content below is kept for reference only.
 
 > English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
 
